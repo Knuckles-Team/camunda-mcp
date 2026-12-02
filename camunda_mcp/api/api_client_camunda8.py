@@ -115,6 +115,13 @@ class Camunda8Api(ApiClientBase):
         self._token_expiry = time.time() + min(max(expires_in, 1), 604_800)
         return self._token
 
+    @staticmethod
+    def _masked_token(token: str) -> str:
+        """Return a masked version of the token for safe logging/display."""
+        if len(token) <= 8:
+            return "***"
+        return token[:4] + "..." + token[-4:]
+
     def _auth_headers(
         self, headers: dict[str, str] | None = None
     ) -> dict[str, str] | None:

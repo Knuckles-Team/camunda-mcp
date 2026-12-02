@@ -7,13 +7,13 @@
         "camunda-mcp"
       ],
       "env": {
-        "CAMUNDA7_PASSWORD": "changeme",
-        "CAMUNDA7_TOKEN": "changeme",
+        "CAMUNDA7_PASSWORD": "${CAMUNDA7_PASSWORD}",
+        "CAMUNDA7_TOKEN": "${CAMUNDA7_TOKEN}",
         "CAMUNDA7_URL": "http://localhost:8080/engine-rest",
         "CAMUNDA7_USERNAME": "demo",
         "CAMUNDA8_AUDIENCE": "zeebe.camunda.io",
-        "CAMUNDA8_CLIENT_ID": "changeme",
-        "CAMUNDA8_CLIENT_SECRET": "changeme",
+        "CAMUNDA8_CLIENT_ID": "${CAMUNDA8_CLIENT_ID}",
+        "CAMUNDA8_CLIENT_SECRET": "${CAMUNDA8_CLIENT_SECRET}",
         "CAMUNDA8_OAUTH_URL": "https://login.cloud.camunda.io/oauth/token",
         "CAMUNDA8_OPERATE_URL": "http://localhost:8081",
         "CAMUNDA8_TASKLIST_URL": "http://localhost:8082",
