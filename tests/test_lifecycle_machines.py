@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 import requests
+from fastmcp import Client
 from scion_sdk.connector import build_server
+from scion_sdk.mcp.call_context import APPROVAL_META_KEY
 
 from camunda_mcp import lifecycle as lc
 from camunda_mcp.lifecycle import (
@@ -321,9 +323,11 @@ def served(monkeypatch):
     monkeypatch.setenv("CAMUNDA8_OPERATE_URL", "http://operate.test")
     monkeypatch.setenv("CAMUNDA8_TASKLIST_URL", "http://tasklist.test")
     monkeypatch.setenv("CAMUNDA_AGENT_ACCOUNT", "arbora-agent")
-    _, mcp = build_server("camunda_mcp", command_args=[])
 
     def call(engine, tool, args):
+        # One server per call: the tool-context ledger refuses a request id it
+        # has already served, and each in-memory client numbers from the start.
+        _, mcp = build_server("camunda_mcp", command_args=[])
         monkeypatch.setattr(
             requests.Session,
             "request",
@@ -331,7 +335,13 @@ def served(monkeypatch):
         )
 
         async def run():
-            return await mcp.call_tool(tool, args)
+            # A served call runs inside a session, so the tool-context
+            # middleware sees a request; every destructive tool carries an
+            # owner approval reference.
+            async with Client(mcp) as client:
+                return await client.call_tool(
+                    tool, args, meta={APPROVAL_META_KEY: "approval:1"}
+                )
 
         return asyncio.run(run())
 
