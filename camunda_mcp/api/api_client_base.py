@@ -40,6 +40,13 @@ class ApiClientBase:
     payload that needs otherwise.
     """
 
+    @staticmethod
+    def _masked_token(token: str) -> str:
+        """Return a masked version of the token for safe logging/display."""
+        if len(token) <= 8:
+            return "***"
+        return token[:4] + "..." + token[-4:]
+
     def __init__(
         self,
         base_url: str,
