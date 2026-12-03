@@ -1,5 +1,6 @@
 """CONN-CAMUNDA-MCP-R004: query values reach the engine in the form it parses."""
 
+import pytest
 import requests
 
 from camunda_mcp.api.api_client_camunda7 import Camunda7Api
@@ -39,6 +40,7 @@ def _capture(monkeypatch, response=None):
     return sent
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R004")
 def test_booleans_are_lowercase_and_unset_filters_dropped(monkeypatch):
     sent = _capture(monkeypatch)
     Camunda7Api("http://engine.test/engine-rest").get_process_definitions(

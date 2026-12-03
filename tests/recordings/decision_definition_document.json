@@ -1,0 +1,8 @@
+[
+  {
+    "id": "approve:1:9a2c",
+    "key": "approve",
+    "version": 1,
+    "dmnXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><definitions xmlns=\"https://www.omg.org/spec/DMN/20191111/MODEL/\" id=\"Definitions_2\" name=\"approve\"><decision id=\"approve\" name=\"Approve\"/></definitions>"
+  }
+]

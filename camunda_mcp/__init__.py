@@ -81,6 +81,11 @@ from scion_sdk.connector import Connector
 from camunda_mcp.api.api_client_camunda7 import Camunda7Api
 from camunda_mcp.api.api_client_camunda8 import Camunda8Api
 from camunda_mcp.auth import get_client
+from camunda_mcp.writeback_sink import deploy_sink
+
+# The SDK registers write-back sinks by domain (imported above); the connector
+# exposes the deploy sink for the governed path.
+WRITEBACK_SINKS = (deploy_sink,)
 
 connector = Connector(
     tools="camunda_mcp.mcp_server",

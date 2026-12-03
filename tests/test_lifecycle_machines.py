@@ -77,12 +77,14 @@ OTHER_TASK = [
 GUARDS = {"assignee": "alice", "identity": "alice"}
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.1")
 @pytest.mark.parametrize("edge", INSTANCE_EDGES, ids=list(INSTANCE_EDGES))
 def test_every_legal_instance_transition_reaches_its_state(edge):
     state, event, target = INSTANCE_EDGES[edge]
     assert instance_transition(state, event) is target
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.1")
 @pytest.mark.parametrize("state,event", OTHER_INSTANCE)
 def test_every_other_instance_pair_is_refused_with_a_typed_error(state, event):
     with pytest.raises(IllegalTransition) as err:
@@ -97,6 +99,7 @@ def test_every_other_instance_pair_is_refused_with_a_typed_error(state, event):
     assert err.value.reason == expected
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.1")
 def test_incident_is_a_sub_state_of_active():
     assert lc.INSTANCE_PARENT[IS.INCIDENT] is IS.ACTIVE
     for event in IE:
@@ -111,6 +114,7 @@ def test_incident_is_a_sub_state_of_active():
     assert instance_transition(IS.INCIDENT, IE.RESOLVE_INCIDENT) is IS.ACTIVE
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.2")
 @pytest.mark.parametrize(
     "gen,record,expected",
     [
@@ -150,6 +154,7 @@ def test_generation_7_and_8_records_map_to_one_machine(gen, record, expected):
     assert instance_state_of(gen, record) is expected
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.2")
 def test_unknown_engine_state_is_refused():
     for gen, record in ((7, {"state": "BOGUS"}), (8, {"state": "SUSPENDED"}), (8, {})):
         with pytest.raises(IllegalTransition) as err:
@@ -157,12 +162,14 @@ def test_unknown_engine_state_is_refused():
         assert err.value.reason == Reason.UNKNOWN_ENGINE_STATE
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.4")
 @pytest.mark.parametrize("edge", TASK_EDGES, ids=list(TASK_EDGES))
 def test_every_legal_task_transition_reaches_its_state(edge):
     state, event, target = TASK_EDGES[edge]
     assert task_transition(state, event, GUARDS) is target
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.4")
 @pytest.mark.parametrize("state,event", OTHER_TASK)
 def test_every_other_task_pair_is_refused_with_a_typed_error(state, event):
     with pytest.raises(IllegalTransition) as err:
@@ -172,6 +179,7 @@ def test_every_other_task_pair_is_refused_with_a_typed_error(state, event):
     assert err.value.event == event
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.5")
 def test_complete_needs_claimed_by_the_same_assignee():
     with pytest.raises(IllegalTransition) as err:
         task_transition(TS.CREATED, TE.COMPLETE, {"identity": "alice"})
@@ -184,6 +192,7 @@ def test_complete_needs_claimed_by_the_same_assignee():
     assert task_transition(TS.CLAIMED, TE.COMPLETE, GUARDS) is TS.COMPLETED
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.5")
 @pytest.mark.parametrize(
     "state,event", [p for p in OTHER_TASK if p.values[1] in (TE.CLAIM, TE.UNCLAIM)]
 )
@@ -226,16 +235,19 @@ _XML = """<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
  </extensionElements></userTask><userTask id="human"/></process></definitions>"""
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.8")
 def test_human_task_completes_as_the_signed_in_user():
     assert lc.is_automated(_XML, "human") is False
     assert acting_identity(False, "alice", "arbora-agent") == "alice"
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.8")
 def test_automated_task_completes_as_the_arbora_agent_account():
     assert lc.is_automated(_XML, "auto") is True
     assert acting_identity(True, "alice", "arbora-agent") == "arbora-agent"
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.8")
 def test_no_resolvable_identity_is_refused_with_no_acting_identity():
     for automated, user, agent in ((False, None, "agent"), (True, "alice", None)):
         with pytest.raises(IllegalTransition) as err:
@@ -243,6 +255,7 @@ def test_no_resolvable_identity_is_refused_with_no_acting_identity():
         assert err.value.reason == Reason.NO_ACTING_IDENTITY
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.8")
 def test_human_task_never_falls_back_to_the_agent_account():
     with pytest.raises(IllegalTransition):
         acting_identity(False, None, "arbora-agent")
@@ -252,6 +265,7 @@ def test_human_task_never_falls_back_to_the_agent_account():
 # --- ingest field ------------------------------------------------------------
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.6")
 def test_ingested_nodes_carry_lifecycle_state_only():
     src = Path(lc.__file__).parent
     ingest = (src / "kg_ingest.py").read_text()
@@ -263,6 +277,7 @@ def test_ingested_nodes_carry_lifecycle_state_only():
     assert "processState" not in sources and '"suspended"' not in sources
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.6")
 def test_no_module_outside_lifecycle_branches_on_engine_state_strings():
     src = Path(lc.__file__).parent
     pattern = re.compile(
@@ -384,6 +399,7 @@ _STATE_RECORD = {
 _CALL_EVENT = {"cancel": IE.TERMINATE, "suspend": IE.SUSPEND, "activate": IE.ACTIVATE}
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.3")
 @pytest.mark.parametrize(
     "state,call",
     [
@@ -419,6 +435,8 @@ def _task_engine(assignee=None, definition=""):
     return _Engine(routes)
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.7")
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009")
 def test_instance_and_task_machines_refuse_before_any_engine_call(served):
     # unclaimed task: complete is refused before the write (the live-check case)
     engine = _task_engine(assignee=None)
@@ -482,12 +500,14 @@ OTHER_DEFINITION = [
 ]
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.9")
 @pytest.mark.parametrize("edge", DEFINITION_EDGES.values(), ids=DEFINITION_EDGES)
 def test_every_legal_definition_transition_reaches_its_state(edge):
     state, event, expected = edge
     assert lc.definition_transition(state, event) is expected
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.9")
 @pytest.mark.parametrize("state,event", OTHER_DEFINITION)
 def test_every_other_definition_pair_is_refused_with_a_typed_error(state, event):
     with pytest.raises(IllegalTransition) as err:
@@ -496,6 +516,7 @@ def test_every_other_definition_pair_is_refused_with_a_typed_error(state, event)
     assert err.value.from_state == state and err.value.event == event
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.9")
 def test_definition_state_is_read_from_the_suspended_flag():
     assert lc.definition_state_of({"suspended": False}) is DefState.ACTIVE
     assert lc.definition_state_of({"suspended": True}) is DefState.SUSPENDED
@@ -503,6 +524,7 @@ def test_definition_state_is_read_from_the_suspended_flag():
         lc.definition_state_of({"id": "d1"})
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.9")
 @pytest.mark.parametrize(
     "suspended,request_suspend",
     [

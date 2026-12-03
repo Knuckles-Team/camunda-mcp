@@ -428,6 +428,28 @@
     rdfs:domain :CamundaIncident ;
     rdfs:range xsd:string .
 
+:definitionKey a owl:DatatypeProperty ;
+    rdfs:label "definition key" ;
+    rdfs:comment "Key of the process or decision definition a document belongs to." ;
+    rdfs:range xsd:string .
+
+:definitionVersion a owl:DatatypeProperty ;
+    rdfs:label "definition version" ;
+    rdfs:comment "Version of the process or decision definition a document belongs to." ;
+    rdfs:range xsd:integer .
+
+:bpmn20Xml a owl:DatatypeProperty ;
+    rdfs:label "BPMN 2.0 XML" ;
+    rdfs:comment "BPMN 2.0 document of a deployed process definition." ;
+    rdfs:domain :BpmnProcess ;
+    rdfs:range xsd:string .
+
+:dmnXml a owl:DatatypeProperty ;
+    rdfs:label "DMN XML" ;
+    rdfs:comment "DMN document of a deployed decision definition." ;
+    rdfs:domain :DmnDecision ;
+    rdfs:range xsd:string .
+
 :deployed a owl:DatatypeProperty ;
     rdfs:label "deployed" ;
     rdfs:comment "Id of the deployment a process definition was deployed from." ;

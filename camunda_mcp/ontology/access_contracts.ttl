@@ -34,3 +34,38 @@ camac:incidentProcessInstanceId a ac:PropertyBinding ;
     ac:contract camac:incidentAccess ; ac:property camunda:processInstanceId ; ac:field "processInstanceId" .
 camac:incidentActivityId a ac:PropertyBinding ;
     ac:contract camac:incidentAccess ; ac:property camunda:activityId ; ac:field "activityId" .
+
+# Definition documents: the BPMN 2.0 and DMN text of a deployed definition, read
+# by definition id. The engine reads them at sync time through arbora.
+
+camac:processDefinitionDocumentAccess a ac:AccessContract ;
+    ac:classIri camunda:BpmnProcess ;
+    ac:sourceId "camunda-mcp" ;
+    ac:entity "process_definition_document" ;
+    ac:keyField "id" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "camunda7_get_process_definition_bpmn20_xml" ;
+    ac:pagination "none" .
+
+camac:processDefinitionDocumentKey a ac:PropertyBinding ;
+    ac:contract camac:processDefinitionDocumentAccess ; ac:property camunda:definitionKey ; ac:field "key" .
+camac:processDefinitionDocumentVersion a ac:PropertyBinding ;
+    ac:contract camac:processDefinitionDocumentAccess ; ac:property camunda:definitionVersion ; ac:field "version" .
+camac:processDefinitionDocumentXml a ac:PropertyBinding ;
+    ac:contract camac:processDefinitionDocumentAccess ; ac:property camunda:bpmn20Xml ; ac:field "bpmn20Xml" .
+
+camac:decisionDefinitionDocumentAccess a ac:AccessContract ;
+    ac:classIri camunda:DmnDecision ;
+    ac:sourceId "camunda-mcp" ;
+    ac:entity "decision_definition_document" ;
+    ac:keyField "id" ;
+    ac:accessKind "mcp_tool" ;
+    ac:operation "camunda7_get_decision_definition_dmn_xml_by_id" ;
+    ac:pagination "none" .
+
+camac:decisionDefinitionDocumentKey a ac:PropertyBinding ;
+    ac:contract camac:decisionDefinitionDocumentAccess ; ac:property camunda:definitionKey ; ac:field "key" .
+camac:decisionDefinitionDocumentVersion a ac:PropertyBinding ;
+    ac:contract camac:decisionDefinitionDocumentAccess ; ac:property camunda:definitionVersion ; ac:field "version" .
+camac:decisionDefinitionDocumentXml a ac:PropertyBinding ;
+    ac:contract camac:decisionDefinitionDocumentAccess ; ac:property camunda:dmnXml ; ac:field "dmnXml" .

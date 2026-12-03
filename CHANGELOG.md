@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.5] - 2026-12-03
+
+### Added
+- Governed deploy sink `CamundaDeploySink` (`CONN-CAMUNDA-MCP-R008`): deploys the BPMN and DMN documents of a change set the engine released, refuses an unreleased set or a digest mismatch before any engine call, and reports deployment and definition ids per proposal. Re-releasing the same documents creates no new definition version.
+- Access contracts and recordings for the BPMN and DMN definition documents (`CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R003`).
+- Tests are bound to their spec rows.
+
 ## [3.0.4] - 2026-12-03
 
 ### Changed

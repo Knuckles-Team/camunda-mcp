@@ -11,6 +11,7 @@ def served():
     return mcp, {t.name: t for t in asyncio.run(mcp.list_tools())}
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R002")
 def test_surface_is_one_tool_per_engine_operation(served):
     """CONN-CAMUNDA-MCP-R002: every Operaton engine REST operation is one tool."""
     _, tools = served
@@ -22,6 +23,7 @@ def test_surface_is_one_tool_per_engine_operation(served):
     assert names - v7 - v8 == {"camunda_ingest_processes"}
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R003")
 def test_no_action_routed_or_untyped_tools(served):
     mcp, tools = served
     for name, tool in tools.items():

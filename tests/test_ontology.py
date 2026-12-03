@@ -4,6 +4,7 @@ import asyncio
 import re
 from pathlib import Path
 
+import pytest
 from scion_sdk.connector import build_server
 
 TTL = (
@@ -20,6 +21,8 @@ def _parents(body: str) -> list[str]:
     return re.findall(r":(\w+)", match.group(1)) if match else []
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R007")
+@pytest.mark.spec("CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004")
 def test_every_class_reaches_a_core_class():
     for name in BLOCKS:
         seen, todo = set(), [name]
@@ -92,7 +95,6 @@ def test_flow_nodes_carry_graph_kind_and_tools_exist():
 
 # --- CONNECTOR-CONTENT-R004: lifecycle machines ---------------------------------
 
-import pytest  # noqa: E402
 
 from camunda_mcp.lifecycle import (  # noqa: E402
     INSTANCE_TABLE,
@@ -120,6 +122,7 @@ def _camel(value: str) -> str:
     return "".join(p.capitalize() for p in value.split("_"))
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.1")
 @pytest.mark.parametrize(
     "kind,pattern,core",
     [
@@ -138,6 +141,7 @@ def test_lifecycle_classes_extend_core_state_machine_classes(kind, pattern, core
         assert core in _ancestors(name), name
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.2")
 def test_ontology_states_and_transitions_equal_the_code_machines():
     states = {
         n
@@ -175,6 +179,7 @@ def test_ontology_states_and_transitions_equal_the_code_machines():
     )  # the core property is reused
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.9")
 def test_ontology_definition_machine_equals_the_code_machine():
     from camunda_mcp.lifecycle import DEFINITION_TABLE, DefinitionState
 

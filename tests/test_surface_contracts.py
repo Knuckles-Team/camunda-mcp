@@ -25,6 +25,7 @@ def tools():
     return {t.name: t for t in asyncio.run(mcp.list_tools())}
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R005")
 def test_every_tool_is_called_by_a_contract_and_named_by_a_link(tools):
     called = {s.tool for c in declared.CONTRACTS for s in c.steps}
     linked = {t for link in declared.LINKS for t in link.tools}
@@ -52,6 +53,7 @@ def test_links_name_packaged_prompts_and_skills():
     assert {s for link in declared.LINKS for s in link.skills} == SKILLS
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R006")
 def test_prompts_are_complete_agent_definitions(tools):
     locations = {loc.name for loc in declared.LOCATIONS}
     roles = {r.name for r in declared.ROLES}
@@ -103,6 +105,7 @@ def test_contracts_render_as_turtle():
     assert inspect.isfunction(contracts_turtle.__wrapped__)
 
 
+@pytest.mark.spec("CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.3")
 def test_lifecycle_guidance_names_legal_moves_and_refusal_reasons(tools):
     """CONNECTOR-CONTENT-R004.3: the skill and the operator prompt state both machines."""
     skill = (PACKAGE / "skills" / "camunda-incident-recovery" / "SKILL.md").read_text()
