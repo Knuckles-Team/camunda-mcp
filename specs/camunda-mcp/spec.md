@@ -1,5 +1,7 @@
 # CONN-CAMUNDA-MCP — Connector identity, engine surface and business-process content
 
+Part: conn.business.camunda-mcp — camunda-mcp
+
 **Owner:** this repository. **Delivery:** SPECIFIED. **Acceptance:** NOT_AUDITED.
 
 See [`requirements.md`](requirements.md) for the definition of every requirement ID this spec owns and [`status.json`](status.json) for their current delivery and acceptance state.
