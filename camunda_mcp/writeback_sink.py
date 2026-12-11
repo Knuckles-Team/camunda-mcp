@@ -152,7 +152,9 @@ class CamundaDeploySink:
 
             client = get_client()
         try:
-            rows = self.execute(release, client=client, generation=ops.get("generation"))
+            rows = self.execute(
+                release, client=client, generation=ops.get("generation")
+            )
         except DeployRefused as refusal:
             result.errors += 1
             result.proposals.append({"code": refusal.code, "reason": str(refusal)})
@@ -168,4 +170,4 @@ def _deployment_key(response: Any) -> Any:
     return None
 
 
-deploy_sink = register_sink(CamundaDeploySink())  # type: ignore[arg-type]
+deploy_sink = register_sink(CamundaDeploySink())
