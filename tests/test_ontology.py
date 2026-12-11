@@ -96,7 +96,7 @@ def test_flow_nodes_carry_graph_kind_and_tools_exist():
 # --- CONNECTOR-CONTENT-R004: lifecycle machines ---------------------------------
 
 
-from camunda_mcp.lifecycle import (  # noqa: E402
+from camunda_mcp.lifecycle import (
     INSTANCE_TABLE,
     TASK_TABLE,
     InstanceEvent,
