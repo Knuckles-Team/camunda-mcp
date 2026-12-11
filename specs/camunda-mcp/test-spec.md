@@ -41,3 +41,13 @@ Proof: `tests/test_ontology.py` (`CONN-CAMUNDA-MCP-R007`).
 - `CONN-CAMUNDA-MCP-R009.7`: planned proof `tests/test_lifecycle_machines.py::test_instance_and_task_machines_refuse_before_any_engine_call`. Expected: Zero write requests on refusal.
 - `CONN-CAMUNDA-MCP-R009.9`: planned proof `tests/test_lifecycle_machines.py::test_definition_suspension_is_guarded_without_a_write_on_refusal`. Expected: Legal suspend and activate write once; every other call is refused with no write.
 - `CONN-CAMUNDA-MCP-R009.8`: planned proof `tests/test_lifecycle_machines.py::test_human_task_completes_as_the_signed_in_user`. Expected: The identity follows the task kind and an unresolved identity is refused.
+
+## Row test entries
+
+- `CONN-CAMUNDA-MCP-R010`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-CAMUNDA-MCP-R010` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-CAMUNDA-MCP-R010` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
