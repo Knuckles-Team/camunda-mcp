@@ -68,4 +68,6 @@ baseline = 3.1
 
 [tool.codespell]
 # Operaton is the open-source Camunda 7 engine this connector targets.
-ignore-words-list = "operaton"
+# "reenable" is an upstream route name the served surface must quote
+# exactly (POST /process-definition/{id}/reenable and siblings).
+ignore-words-list = "operaton, reenable"
