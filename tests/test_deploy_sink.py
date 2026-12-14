@@ -7,7 +7,7 @@ import json
 import pytest
 import requests
 from scion_sdk.writeback_sinks import core, get_sink, runner
-from scion_sdk.writeback_sinks.release import ReleasedChangeSet, fetch_release
+from scion_sdk.writeback_sinks.release import fetch_release
 
 from camunda_mcp.api.api_client_camunda7 import Camunda7Api
 from camunda_mcp.writeback_sink import (

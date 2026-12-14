@@ -38,6 +38,35 @@ The specs of this repository were read; none owns this capability. This spec sta
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.
 
+## Cross-connector use cases
+
+### CQ-1 — Which modelled applications run on a deployed process definition?
+
+Classes: `BusinessProcess` here, `ApplicationService` from `archimate-mcp`, `FactSheet` from `leanix-agent`.
+
+- Join keys: the process key `process:<definition key>` of the `process-instance-link` contract, and the application key `app:<name>` on the model side.
+- OWL: this connector's anchor edge `hasLinkKey` and the other side's edge meet at one key node; the engine derives `loadsProcess` over it, and every range is a declared core class.
+- SHACL: a key node carries one `contract` and one `key`; a definition record carries at most one deployment.
+- UQL: match each process definition with its key node and the application elements on the same node, and return the definition, its `deployed` value and the application.
+
+### CQ-2 — Which process definitions have no model element?
+
+Classes: `BusinessProcess` here, `ApplicationLayerElement` from `archimate-mcp`, `ITComponent` from `leanix-agent`.
+
+- Join keys: the process key `process:<definition key>`.
+- OWL: `hasLinkKey` on the definition; the absence of a counterpart on the same key node is the answer.
+- SHACL: every definition with a usable key has one `hasLinkKey` edge.
+- UQL: match definitions whose key node has no model-side record and return the key, the version and the deployment.
+
+### CQ-3 — Which scheduled events concern a deployed process?
+
+Classes: `BusinessProcess` here, `Calendar` from `microsoft-agent`, `CalendarEvent` from `nextcloud-agent`.
+
+- Join keys: the process key `process:<definition key>` read from the event category.
+- OWL: `loadsProcess` derived over the key node joins the event to the definition; the range is a declared core class.
+- SHACL: an event names at most one process key per category value.
+- UQL: match the key node, collect the events that reference it and return each with its start time and the definition it concerns.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Connector identity and release metadata (Priority: P1)

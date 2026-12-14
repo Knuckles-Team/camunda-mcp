@@ -1,9 +1,9 @@
 """CONN-CAMUNDA-MCP-R001: the connector reports its released version."""
 
-import tomllib
 from pathlib import Path
 
 import pytest
+import tomllib
 
 import camunda_mcp.api_client as api_client
 

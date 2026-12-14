@@ -23,6 +23,25 @@ SOURCES = (
         server="camunda-mcp",
         text_field="key",
         title_field="name",
+        ontology_class="BusinessProcess",
+        fields={
+            "activityId": "xsd:string",
+            "assignee": "xsd:string",
+            "bpmnVersion": "xsd:integer",
+            "businessKey": "xsd:string",
+            "incidentType": "xsd:string",
+            "processDefinitionKey": "xsd:string",
+            "lifecycleState": "xsd:string",
+            "deploymentId": "deployed",
+        },
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "key",
+                "contract": "process-instance-link",
+                "role": "anchor",
+            },
+        ],
     ),
     source_meta(
         tool="camunda7_get_tasks",

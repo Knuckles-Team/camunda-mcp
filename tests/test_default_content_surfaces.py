@@ -1,10 +1,10 @@
 """CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R001: packaged content is served by default."""
 
 import asyncio
-import tomllib
 from pathlib import Path
 
 import pytest
+import tomllib
 from fastmcp import Client
 from scion_sdk.connector import build_server
 
