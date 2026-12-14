@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from link_sync_support import sync_records
+from link_sync_support import served_edges, sync_records
 from scion_sdk.ingest import load_declaration
 from scion_sdk.links import get_contract, normalize_key
 from scion_sdk.links.contracts import declaration_problem
@@ -86,3 +86,11 @@ async def test_an_unusable_definition_key_refuses_its_edge_not_the_run() -> None
         CONTRACT,
     )
     assert [r.source.id for r in relationships] == ["ok:1:y"]
+
+
+@pytest.mark.spec("CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R007")
+async def test_the_served_resources_declaration_carries_the_edges() -> None:
+    edges = await served_edges("camunda_mcp", "camunda-process-definitions")
+    assert {(e.contract, e.role, e.relationship) for e in edges} == {
+        ("process-instance-link", "anchor", "hasLinkKey")
+    }

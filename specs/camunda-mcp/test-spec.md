@@ -44,7 +44,7 @@ Proof: `tests/test_ontology.py` (`CONN-CAMUNDA-MCP-R007`).
 
 ## Row test entries
 
-- `CONN-CAMUNDA-MCP-R010`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.0,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-CAMUNDA-MCP-R010`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
 
 ## Failure modes
 
