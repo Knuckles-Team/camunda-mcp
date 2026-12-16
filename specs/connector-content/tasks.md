@@ -60,3 +60,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T054 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R006.44 Regenerate the client and the served surface from the pinned upstream specs so the 8 method-mismatched bindings use the universe's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
 - [x] T055 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R007 Process definitions anchor the process link and carry the deployed property.
 - [ ] T056 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R008 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T057 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R009 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T058 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.
+- [ ] T059 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T060 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.

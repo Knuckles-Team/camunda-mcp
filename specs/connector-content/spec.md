@@ -98,3 +98,5 @@ The engine reads this system's documents through the connector and sends governe
 | FR-002 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.1`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.2`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.3` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010; it resolves against pipelines' main when its hosting PR merges).
