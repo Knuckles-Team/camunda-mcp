@@ -400,13 +400,23 @@ BUSINESS_CONTRACTS = (
             ),
             ToolStep(
                 "camunda7_get_historic_process_instance_duration_report",
-                params=("report_type", "period_unit",),
+                params=(
+                    "report_type",
+                    "period_unit",
+                ),
                 result=("result",),
+                refusals=(_REJECTED,),
             ),
             ToolStep(
                 "camunda7_get_historic_activity_statistics",
                 params=("id",),
-                result=("id", "instances", "canceled", "finished",),
+                result=(
+                    "id",
+                    "instances",
+                    "canceled",
+                    "finished",
+                ),
+                refusals=(_NOT_FOUND,),
             ),
             ToolStep(
                 "camunda7_get_historic_incidents_count",
