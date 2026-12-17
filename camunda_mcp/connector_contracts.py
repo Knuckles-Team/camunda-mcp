@@ -386,6 +386,52 @@ BUSINESS_CONTRACTS = (
         "Find why an instance stopped, fix the cause, then give the failed job or external task new retries so the engine runs it again.",
     ),
     ToolUseContract(
+        "analyse-process-history",
+        (
+            ToolStep(
+                "camunda7_get_process_definitions",
+                params=(),
+                result=("result",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_process_instances_count",
+                params=(),
+                result=("count",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_process_instance_duration_report",
+                params=("report_type", "period_unit",),
+                result=("result",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_activity_statistics",
+                params=("id",),
+                result=("id", "instances", "canceled", "finished",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_incidents_count",
+                params=(),
+                result=("count",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_incidents",
+                params=(),
+                result=("result",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_task_instance_report",
+                params=(),
+                result=("result",),
+            ),
+            ToolStep(
+                "camunda7_get_historic_task_instances",
+                params=(),
+                result=("result",),
+            ),
+        ),
+        "Where a process spends time, where it gets stuck and what fails, read from the engine history.",
+    ),
+    ToolUseContract(
         "ingest-processes-to-graph",
         (
             ToolStep(
@@ -539,6 +585,21 @@ BUSINESS_LINKS = (
         skills=("camunda-incident-recovery",),
     ),
     SurfaceLink(
+        "analyse-process-history",
+        tools=(
+            "camunda7_get_process_definitions",
+            "camunda7_get_historic_process_instances_count",
+            "camunda7_get_historic_process_instance_duration_report",
+            "camunda7_get_historic_activity_statistics",
+            "camunda7_get_historic_incidents_count",
+            "camunda7_get_historic_incidents",
+            "camunda7_get_historic_task_instance_report",
+            "camunda7_get_historic_task_instances",
+        ),
+        prompts=("camunda-process-analyst",),
+        skills=("camunda-engine-history-audit",),
+    ),
+    SurfaceLink(
         "ingest-processes-to-graph",
         tools=("camunda_ingest_processes",),
         prompts=("camunda-process-operator",),
@@ -601,6 +662,11 @@ ROLES = (
         "business-process-designer",
         tasks=("deploy-business-process", "retire-deployment", "evaluate-decision"),
         description="Turns a business procedure into BPMN and DMN, deploys it and retires old versions.",
+    ),
+    BusinessRole(
+        "process-analyst",
+        tasks=("analyse-process-history",),
+        description="Answers where a process spends time, where it gets stuck and what fails, from the engine history.",
     ),
     BusinessRole(
         "human-task-worker",

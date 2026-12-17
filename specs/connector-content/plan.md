@@ -64,6 +64,7 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 1. `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R001`: the `camunda-mcp` console script (`scion_sdk.cli:serve`) loads the `scion_sdk.connector` entry point `camunda_mcp:connector` (`camunda_mcp/__init__.py:85`), which the SDK `build_server` turns into the served MCP server and its resources and prompts.
 2. `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R002`: arbora calls `fleet.call` for the existing read tool `camunda7_list_process_definitions and camunda7_list_incidents` (`Camunda7Api.list_process_definitions` at `camunda_mcp/api/api_client_camunda7.py:19` and `list_incidents` at line 337) -> the connector source in `camunda_mcp/connector_sources.py` -> the packaged `camunda_mcp/ontology/access_contracts.ttl` (planned, not yet present).
 4. `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004`: the `scion_sdk.ontology_providers` entry point serves `camunda_mcp/ontology/camunda.ttl`, whose lifecycle classes are checked against `camunda_mcp/lifecycle.py`.
+5. `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R009`: MCP `prompts/list` reaches `camunda_mcp/prompts/camunda-process-analyst.json`, which `camunda_mcp/connector_contracts.py` binds to the history tools through the `analyse-process-history` contract, its link and the `process-analyst` role.
 
 ## Cross-repo seams
 
