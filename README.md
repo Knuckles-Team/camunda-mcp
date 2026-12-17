@@ -1,315 +1,97 @@
-# Camunda Mcp
-## API | MCP | Agent
+# Camunda
 
-![PyPI - Version](https://img.shields.io/pypi/v/camunda-mcp)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-![PyPI - Downloads](https://img.shields.io/pypi/dd/camunda-mcp)
-![GitHub Repo stars](https://img.shields.io/github/stars/Knuckles-Team/camunda-mcp)
-![GitHub forks](https://img.shields.io/github/forks/Knuckles-Team/camunda-mcp)
-![GitHub contributors](https://img.shields.io/github/contributors/Knuckles-Team/camunda-mcp)
-![PyPI - License](https://img.shields.io/pypi/l/camunda-mcp)
-![GitHub](https://img.shields.io/github/license/Knuckles-Team/camunda-mcp)
-![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/Knuckles-Team/camunda-mcp)
-![GitHub pull requests](https://img.shields.io/github/issues-pr/Knuckles-Team/camunda-mcp)
-![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Knuckles-Team/camunda-mcp)
-![GitHub issues](https://img.shields.io/github/issues/Knuckles-Team/camunda-mcp)
-![GitHub top language](https://img.shields.io/github/languages/top/Knuckles-Team/camunda-mcp)
-![GitHub language count](https://img.shields.io/github/languages/count/Knuckles-Team/camunda-mcp)
-![GitHub repo size](https://img.shields.io/github/repo-size/Knuckles-Team/camunda-mcp)
-![GitHub repo file count (file type)](https://img.shields.io/github/directory-file-count/Knuckles-Team/camunda-mcp)
-![PyPI - Wheel](https://img.shields.io/pypi/wheel/camunda-mcp)
-![PyPI - Implementation](https://img.shields.io/pypi/implementation/camunda-mcp)
+[Pages](https://knuckles-team.github.io/camunda-mcp/) | [Canopy](https://knuckles-team.github.io/architecture/#repo=camunda-mcp) | [Organization](https://knuckles-team.github.io/)
 
-> **Documentation** — Installation, deployment, and usage across the API, CLI, MCP,
-> and A2A agent interfaces are maintained in the
-> [official documentation](https://knuckles-team.github.io/camunda-mcp/).
+[![PyPI](https://img.shields.io/pypi/v/camunda-mcp)](https://pypi.org/project/camunda-mcp/) [![License](https://img.shields.io/pypi/l/camunda-mcp)](LICENSE) [![CI](https://github.com/Knuckles-Team/camunda-mcp/actions/workflows/connector.yml/badge.svg)](https://github.com/Knuckles-Team/camunda-mcp/actions/workflows/connector.yml)
 
----
+Run and inspect business processes on Camunda 7 or Camunda 8: deployments, process instances, tasks, jobs, incidents and history.
 
-## Overview
+## What you can ask
 
-Camunda (7 & 8) process automation **API + MCP Server + A2A Agent** for the
-scion-sdk ecosystem.
+- Which process instances are stuck on an incident right now, and what is the error?
+- Start the order-fulfilment process with customer id 4711 and tell me its instance id.
+- What tasks are waiting for the accounting group, and which ones are overdue?
 
-`camunda-mcp` wraps the Camunda process automation APIs with thin, deterministic MCP
-tools, targeting both platforms from a single server: the **Camunda 7** Engine REST
-API and the **Camunda 8** Zeebe / Operate / Tasklist REST APIs. It also ships
-agent for agent-to-agent orchestration.
+## Use it through Arbora
 
----
+```bash
+arbora plugin install --harness <harness>
+```
 
-## Key Features
+`<harness>` is one of `claude-code`, `opencode`, `codex`, `grok`. Then ask your harness to find the tools: `find(intent="Camunda tools")`. Arbora serves this connector as the fleet server `camunda-mcp`.
 
-- **`Api`** (`camunda_mcp.api_client`) — a facade holding both the Camunda 7 Engine
-  REST client (`Camunda7Api`) and the Camunda 8 Zeebe / Operate / Tasklist client
-  (`Camunda8Api`), each constructed lazily so a server configured for one platform
-  never needs the other's URLs or credentials.
-- **MCP tools** (`camunda-mcp` console script): one tool per API operation, named
-  `camunda7_<operation>` (386: every Operaton / Camunda 7 engine REST operation) and
-  `camunda8_<operation>` (24 Camunda 8 operations), plus `camunda_ingest_processes`:
-  411 in all. See [`docs/overview.md`](docs/overview.md)
-  for the full surface.
-  [`a2a.json`](a2a.json)) wrapping the tool surface in a Pydantic-AI graph agent.
+If `find` does not list the tools, the connector is not enabled in your Arbora yet. Ask the operator of your Arbora to enable `camunda-mcp`, or start it yourself as below.
 
----
+Without Arbora, install the package and start the server yourself:
 
-## MCP
+```bash
+pip install camunda-mcp
+CAMUNDA7_URL=https://camunda.example.com/engine-rest camunda-mcp --transport stdio
+```
 
-### Available MCP Tools
+## Example
 
-_Auto-generated — do not edit (synced by the `mcp-readme-table` pre-commit hook)._
+Returns the version of the Camunda 7 REST API; nothing is changed.
 
-<!-- MCP-TOOLS-TABLE:START -->
+```python
+act(
+    op="fleet.call",
+    params={
+        "server": "camunda-mcp",
+        "tool": "camunda7_get_rest_api_version",
+        "arguments": {},
+    },
+)
+```
 
-#### Intent tools
+## Tools by purpose
 
-| MCP Tool | Kind | Description |
-|----------|------|-------------|
-| `camunda_ingest_processes` | intent | Natively ingest Camunda processes into medulla as typed nodes. |
+411 tools; 198 only read and change nothing. The last column names every tool that changes or removes data.
 
-_1 intent tool(s) · 0 operation(s). Call an operation as `act(op='<operation>', params={...})` (`ask` for reads); `find(op='<operation>')` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
-<!-- MCP-TOOLS-TABLE:END -->
-
-### MCP config
-
-Register in the multiplexer under nickname `camun` (tools surface as
-`camun__process`, `camun__instance`, `camun__task`, …). See
-`camunda_mcp/mcp_config.json`.
-
-<!-- BEGIN GENERATED: additional-deployment-options -->
-### Additional Deployment Options
-
-`camunda-mcp` can run as a local stdio process or container, or behind a remote
-network boundary. The
-[Deployment guide](https://knuckles-team.github.io/camunda-mcp/deployment/) carries
-the detailed transport contract.
-
-- **Local container** — launch a reviewed immutable image as a least-privilege
-  stdio child with no listener or published port.
-- **Remote URL** — connect through an operator-supplied authenticated HTTPS
-  ingress. Keep its URL, outbound identity references, trust profile, and exact
-  `MCP_ALLOWED_HOSTS` in `AgentConfig`.
-<!-- END GENERATED: additional-deployment-options -->
-
----
-
-## Environment Variables
-
-<!-- ENV-VARS-TABLE:START -->
-
-#### Package environment variables
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `CAMUNDA_PLATFORM` | `7` | Platform selector: "7" (Engine REST) or "8" (Zeebe/Operate/Tasklist) |
-| `CAMUNDA_TLS_PROFILE` | — | Verify TLS certificates for Camunda HTTP calls |
-| `CAMUNDA_TLS_PROFILE_REF` | — |  |
-| `CAMUNDA7_URL` | `http://localhost:8080/engine-rest` |  |
-| `CAMUNDA7_TOKEN` | secret-injected |  |
-| `CAMUNDA7_USERNAME` | `demo` |  |
-| `CAMUNDA7_PASSWORD` | secret-injected |  |
-| `CAMUNDA8_ZEEBE_REST_URL` | `http://localhost:8080` |  |
-| `CAMUNDA8_OPERATE_URL` | `http://localhost:8081` |  |
-| `CAMUNDA8_TASKLIST_URL` | `http://localhost:8082` |  |
-| `CAMUNDA8_CLIENT_ID` | `changeme` |  |
-| `CAMUNDA8_CLIENT_SECRET` | secret-injected |  |
-| `CAMUNDA8_OAUTH_URL` | `https://login.cloud.camunda.io/oauth/token` |  |
-| `CAMUNDA8_AUDIENCE` | `zeebe.camunda.io` |  |
-| `CAMUNDATOOL` | `True` | Toggle registration of the Camunda tool group |
-| `CAMUNDA_TIMEOUT_SECONDS` | `30.0` | Outbound HTTP timeout in seconds (matches the runtime default) |
-| `CAMUNDA_MAX_RESPONSE_BYTES` | `8388608` | Maximum response body size in bytes (8 MiB, matches the runtime default) |
-
-#### Inherited scion-sdk variables (apply to every connector)
-
-| Variable | Example | Description |
-|----------|---------|-------------|
-| `TRANSPORT` | `stdio` | MCP transport: `stdio` \| `streamable-http` \| `sse` |
-| `HOST` | `127.0.0.1` | Loopback bind host (set an authenticated ingress explicitly) |
-| `PORT` | `8000` | Bind port (HTTP transports) |
-| `MCP_ENABLED_TOOLS` | — | Comma-separated tool allow-list |
-| `MCP_DISABLED_TOOLS` | — | Comma-separated tool deny-list |
-| `MCP_ENABLED_TAGS` | — | Comma-separated tag allow-list |
-| `MCP_DISABLED_TAGS` | — | Comma-separated tag deny-list |
-| `EUNOMIA_TYPE` | `none` | Authorization mode: `none` \| `embedded` \| `remote` |
-| `EUNOMIA_POLICY_FILE` | `mcp_policies.json` | Embedded Eunomia policy file |
-| `EUNOMIA_REMOTE_URL` | — | Remote Eunomia authorization server URL |
-| `ENABLE_OTEL` | `False` | Enable OpenTelemetry export |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | — | OTLP collector endpoint |
-| `MCP_CLIENT_AUTH` | — | Outbound MCP child auth: `oidc-client-credentials` \| `basic` \| `none` |
-| `OIDC_CLIENT_ID` | — | OIDC client id (service-account auth) |
-| `OIDC_CLIENT_SECRET_REF` | `secret://identity/oidc-client-secret` | Runtime secret reference for the OIDC service account |
-| `MCP_BASIC_AUTH_USERNAME` | — | HTTP Basic username (`MCP_CLIENT_AUTH=basic`) |
-| `MCP_BASIC_AUTH_PASSWORD_REF` | `secret://identity/mcp-basic-password` | Runtime secret reference for HTTP Basic auth (`MCP_CLIENT_AUTH=basic`) |
-| `DEBUG` | `False` | Verbose logging |
-| `PYTHONUNBUFFERED` | `1` | Unbuffered stdout (recommended in containers) |
-| `MCP_URL` | `http://localhost:8000/mcp` | URL of the MCP server the agent connects to |
-| `PROVIDER` | — | Operator-configured LLM provider for the agent |
-| `MODEL_ID` | — | Operator-configured model id for the agent |
-| `ENABLE_WEB_UI` | `True` | Serve the AG-UI web interface |
-
-_17 package + 23 inherited variable(s). Auto-generated from `.env.example` + the shared scion-sdk set — do not edit._
-<!-- ENV-VARS-TABLE:END -->
-
-
-Every variable the server reads, grouped by purpose. Credentials left blank leave the
-corresponding platform inactive — the connector remains inactive when credentials are
-absent. A starter [`.env.example`](.env.example) ships with the repository; copy it to
-`.env` and populate the values for the platform the operator use.
-
-### Connection & Credentials
-| Var | Default | Meaning |
+| Purpose | What you can do | Tools that change or remove data |
 |---|---|---|
-| `CAMUNDA_PLATFORM` | `7` | Target platform: `7` or `8` |
-| `CAMUNDA_TLS_PROFILE` | `system` | Named outbound TLS policy from AgentConfig |
-| `CAMUNDA7_URL` | `http://localhost:8080/engine-rest` | Camunda 7 Engine REST base URL |
-| `CAMUNDA7_TOKEN` / `CAMUNDA7_USERNAME` / `CAMUNDA7_PASSWORD` | — | Camunda 7 bearer or basic auth |
-| `CAMUNDA8_ZEEBE_REST_URL` | `http://localhost:8080` | Camunda 8 Zeebe REST base URL |
-| `CAMUNDA8_OPERATE_URL` / `CAMUNDA8_TASKLIST_URL` | — | Camunda 8 Operate / Tasklist URLs |
-| `CAMUNDA8_CLIENT_ID` / `CAMUNDA8_CLIENT_SECRET` / `CAMUNDA8_OAUTH_URL` / `CAMUNDA8_AUDIENCE` | — | Camunda 8 OAuth `client_credentials` |
+| Knowledge graph | Load Camunda processes into the knowledge graph as typed nodes. | `camunda_ingest_processes` |
+| Camunda 8 | Deploy resources, start and cancel process instances, work on tasks, jobs and incidents, publish messages and signals, and search instances, tasks and variables. | `camunda8_activate_jobs`, `camunda8_assign_task`, `camunda8_broadcast_signal`, `camunda8_cancel_process_instance`, `camunda8_complete_job`, `camunda8_complete_task`, `camunda8_create_process_instance`, `camunda8_create_process_instance_with_result`, `camunda8_deploy_resources`, `camunda8_fail_job`, `camunda8_get_task_variables`, `camunda8_publish_message`, `camunda8_resolve_incident`, `camunda8_search_flownode_instances`, `camunda8_search_incidents`, `camunda8_search_process_definitions`, `camunda8_search_process_instances`, `camunda8_search_tasks`, `camunda8_search_variables`, `camunda8_unassign_task`, `camunda8_update_job` |
+| History and audit log | Read historic process, task, decision, job and variable records and reports, the user operation log, and configure and run history clean-up. | `camunda7_cleanup_async`, `camunda7_clear_annotation_user_operation_log`, `camunda7_delete_async_historic_query_based`, `camunda7_delete_historic_batch`, `camunda7_delete_historic_process_instance`, `camunda7_delete_historic_process_instances_async`, `camunda7_delete_historic_variable_instance`, `camunda7_delete_historic_variable_instances_of_historic_process_instance`, `camunda7_query_historic_activity_instances`, `camunda7_query_historic_activity_instances_count`, `camunda7_query_historic_details`, `camunda7_query_historic_external_task_logs`, `camunda7_query_historic_external_task_logs_count`, `camunda7_query_historic_job_logs`, `camunda7_query_historic_job_logs_count`, `camunda7_query_historic_process_instances`, `camunda7_query_historic_process_instances_count`, `camunda7_query_historic_task_instances`, `camunda7_query_historic_task_instances_count`, `camunda7_query_historic_variable_instances`, `camunda7_query_historic_variable_instances_count`, `camunda7_set_annotation_user_operation_log`, `camunda7_set_removal_time_async`, `camunda7_set_removal_time_async_historic_batch`, `camunda7_set_removal_time_async_historic_decision_instance`, `camunda7_set_retries_by_process_historic_query_based`, `camunda7_update_history_time_to_live_by_decision_definition_id`, `camunda7_update_history_time_to_live_by_decision_definition_key`, `camunda7_update_history_time_to_live_by_decision_definition_key_and_tenant`, `camunda7_update_history_time_to_live_by_process_definition_id`, `camunda7_update_history_time_to_live_by_process_definition_key`, `camunda7_update_history_time_to_live_by_process_definition_key_and_tenant_id` |
+| Engine and metrics | Read engine metrics, telemetry, the REST API version, the engine names and database schema log. | `camunda7_configure_telemetry`, `camunda7_delete_task_metrics`, `camunda7_query_schema_log` |
+| External tasks | Fetch and lock external tasks for a worker, complete them, report failures and errors, and set their retries and priority. | `camunda7_complete_external_task_resource`, `camunda7_extend_lock`, `camunda7_fetch_and_lock`, `camunda7_handle_bpmn_error`, `camunda7_handle_escalation`, `camunda7_handle_external_task_bpmn_error`, `camunda7_handle_failure`, `camunda7_lock`, `camunda7_query_external_tasks`, `camunda7_query_external_tasks_count`, `camunda7_set_external_task_resource_priority`, `camunda7_set_external_task_resource_retries`, `camunda7_set_external_task_retries`, `camunda7_set_external_task_retries_async_operation`, `camunda7_unlock` |
+| Messages, signals and events | Deliver messages, throw signals, trigger events and read event subscriptions. | `camunda7_correlate_message_async_operation`, `camunda7_deliver_message`, `camunda7_evaluate_condition`, `camunda7_signal_execution`, `camunda7_throw_signal`, `camunda7_trigger_event` |
+| Jobs | List, run and prioritise jobs and job definitions, set retries and due dates, and read job stack traces. | `camunda7_delete_job`, `camunda7_execute_job`, `camunda7_query_job_definitions`, `camunda7_query_job_definitions_count`, `camunda7_query_jobs`, `camunda7_query_jobs_count`, `camunda7_recalculate_duedate`, `camunda7_set_job_duedate`, `camunda7_set_job_priority`, `camunda7_set_job_priority_job_definition`, `camunda7_set_job_retries`, `camunda7_set_job_retries_async_operation`, `camunda7_set_job_retries_job_definition`, `camunda7_set_retries_by_process`, `camunda7_update_job_suspension_state`, `camunda7_update_suspension_state_job_definition`, `camunda7_update_suspension_state_job_definitions` |
+| Decisions (DMN) | Evaluate decisions and read decision definitions, requirements, diagrams and statistics. | `camunda7_evaluate_decision_by_id`, `camunda7_evaluate_decision_by_key`, `camunda7_evaluate_decision_by_key_and_tenant` |
+| Migration and modification | Generate, validate and run migration plans, modify running instances, and restart process instances. | `camunda7_execute_migration_plan`, `camunda7_execute_migration_plan_async`, `camunda7_execute_modification`, `camunda7_execute_modification_async`, `camunda7_generate_migration_plan`, `camunda7_modify_process_instance`, `camunda7_modify_process_instance_async_operation`, `camunda7_modify_process_instance_variables`, `camunda7_restart_process_instance`, `camunda7_restart_process_instance_async_operation`, `camunda7_validate_migration_plan` |
+| Filters | Create, change, delete and run saved task filters. | `camunda7_create_filter`, `camunda7_delete_filter`, `camunda7_post_execute_filter_count`, `camunda7_post_execute_filter_list`, `camunda7_post_execute_filter_single_result`, `camunda7_update_filter` |
+| Batches | List batches and their statistics, suspend or delete them. | `camunda7_delete_batch`, `camunda7_update_batch_suspension_state` |
+| Variables | Read, set, change and delete variables of process instances, executions and tasks, including binary values. | `camunda7_delete_local_execution_variable`, `camunda7_delete_process_instance_variable`, `camunda7_delete_task_local_variable`, `camunda7_delete_task_variable`, `camunda7_modify_local_execution_variables`, `camunda7_modify_task_local_variables`, `camunda7_modify_task_variables`, `camunda7_put_local_execution_variable`, `camunda7_put_task_local_variable`, `camunda7_put_task_variable`, `camunda7_query_variable_instances`, `camunda7_query_variable_instances_count`, `camunda7_set_binary_task_local_variable`, `camunda7_set_binary_task_variable`, `camunda7_set_local_execution_variable_binary`, `camunda7_set_process_instance_variable`, `camunda7_set_process_instance_variable_binary`, `camunda7_set_variables_async_operation` |
+| Tasks and forms | List, create, update, claim, complete and delete user tasks, and manage their comments, attachments, assignees, identity links and forms. | `camunda7_add_attachment`, `camunda7_add_identity_link`, `camunda7_claim`, `camunda7_complete`, `camunda7_create_comment`, `camunda7_create_task`, `camunda7_delegate_task`, `camunda7_delete_attachment`, `camunda7_delete_identity_link`, `camunda7_delete_process_instance_comment`, `camunda7_delete_process_instance_comments`, `camunda7_delete_task`, `camunda7_delete_task_comment`, `camunda7_delete_task_comments`, `camunda7_query_tasks`, `camunda7_query_tasks_count`, `camunda7_resolve`, `camunda7_set_assignee`, `camunda7_submit`, `camunda7_submit_form`, `camunda7_submit_form_by_key`, `camunda7_submit_form_by_key_and_tenant_id`, `camunda7_unclaim`, `camunda7_update_process_instance_comment`, `camunda7_update_task`, `camunda7_update_task_comment` |
+| Incidents | List, create, annotate and resolve incidents. | `camunda7_clear_incident_annotation`, `camunda7_create_incident`, `camunda7_resolve_incident`, `camunda7_set_incident_annotation` |
+| Process definitions and deployments | Deploy and redeploy models, read process definitions, BPMN XML, diagrams and statistics, and suspend or delete definitions. | `camunda7_create_deployment`, `camunda7_delete_deployment`, `camunda7_delete_process_definition`, `camunda7_delete_process_definitions_by_key`, `camunda7_delete_process_definitions_by_key_and_tenant_id`, `camunda7_redeploy`, `camunda7_update_process_definition_suspension_state`, `camunda7_update_process_definition_suspension_state_by_id`, `camunda7_update_process_definition_suspension_state_by_key`, `camunda7_update_process_definition_suspension_state_by_key_and_tenant_id` |
+| Process instances | Start, list, query, modify, suspend and delete process instances and read their executions and activity trees. | `camunda7_delete_async`, `camunda7_delete_process_instance`, `camunda7_delete_process_instances_async_operation`, `camunda7_query_executions`, `camunda7_query_executions_count`, `camunda7_query_process_instances`, `camunda7_query_process_instances_count`, `camunda7_start_process_instance`, `camunda7_start_process_instance_by_key`, `camunda7_start_process_instance_by_key_and_tenant_id`, `camunda7_update_suspension_state`, `camunda7_update_suspension_state_async_operation`, `camunda7_update_suspension_state_by`, `camunda7_update_suspension_state_by_id` |
+| Users, groups and access | Manage users, groups, tenants and authorizations, and check credentials and the password policy. | `camunda7_check_password`, `camunda7_create_authorization`, `camunda7_create_group`, `camunda7_create_group_member`, `camunda7_create_group_membership`, `camunda7_create_tenant`, `camunda7_create_user`, `camunda7_create_user_membership`, `camunda7_delete_authorization`, `camunda7_delete_group`, `camunda7_delete_group_member`, `camunda7_delete_group_membership`, `camunda7_delete_tenant`, `camunda7_delete_user`, `camunda7_delete_user_membership`, `camunda7_post_query_groups`, `camunda7_query_group_count`, `camunda7_unlock_user`, `camunda7_update_authorization`, `camunda7_update_credentials`, `camunda7_update_group`, `camunda7_update_profile`, `camunda7_update_tenant`, `camunda7_verify_user` |
 
-### MCP server / transport
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `TRANSPORT` | `stdio`, `streamable-http`, or `sse` | `stdio` |
-| `HOST` | Bind host (HTTP transports) | `0.0.0.0` |
-| `PORT` | Bind port (HTTP transports) | `8000` |
-| `MCP_TOOL_MODE` | Tool surface: `condensed`, `verbose`, or `both` | `condensed` |
-| `MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS` | Comma-separated tool allow/deny list | — |
-| `MCP_ENABLED_TAGS` / `MCP_DISABLED_TAGS` | Comma-separated tag allow/deny list | — |
-| `DEBUG` | Verbose logging | `False` |
-| `PYTHONUNBUFFERED` | Unbuffered stdout (recommended in containers) | `1` |
+## Settings
 
-### Tool toggles
-Each action-routed tool can be disabled individually via its toggle env var (set to `false`).
-See the [Available MCP Tools](#available-mcp-tools) table above for the authoritative names.
+| Setting | Required | What it does |
+|---|---|---|
+| `CAMUNDA7_URL` | yes | Base address of the Camunda 7 REST API; the default is a server on localhost. |
+| `CAMUNDA7_USERNAME` | no | User name for Camunda 7 basic authentication. |
+| `CAMUNDA7_PASSWORD` | no | Password for Camunda 7 basic authentication. |
+| `CAMUNDA7_TOKEN` | no | A bearer token for Camunda 7, used instead of the user name and password. |
+| `CAMUNDA_PLATFORM` | no | Which platform to talk to, 7 or 8; the default is 7. |
+| `CAMUNDA8_ZEEBE_REST_URL` | no | Address of the Camunda 8 Zeebe REST API, when the platform is 8. |
+| `CAMUNDA8_CLIENT_ID` | no | OAuth client id for Camunda 8. |
+| `CAMUNDA8_CLIENT_SECRET` | no | OAuth client secret for Camunda 8. |
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `CAMUNDATOOL` | Register the Camunda tool set | `True` |
+Transport, port, TLS profile and telemetry settings that every connector shares come from the SDK (`SCION_*` and `MCP_*`; see the scion-sdk documentation). Secrets are never written to logs.
 
-### Telemetry & governance
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `ENABLE_OTEL` | Enable OpenTelemetry export | `True` |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | OTLP collector endpoint | — |
-| `OTEL_EXPORTER_OTLP_PUBLIC_KEY` / `OTEL_EXPORTER_OTLP_SECRET_KEY` | OTLP auth keys | — |
-| `OTEL_EXPORTER_OTLP_PROTOCOL` | OTLP protocol (e.g. `http/protobuf`) | — |
-| `EUNOMIA_TYPE` | Authorization mode: `none`, `embedded`, `remote` | `none` |
-| `EUNOMIA_POLICY_FILE` | Embedded policy file | `mcp_policies.json` |
-| `EUNOMIA_REMOTE_URL` | Remote Eunomia server URL | — |
-
-### Agent CLI (full `[agent]` runtime only)
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `MCP_URL` | URL of the MCP server the agent connects to | `http://localhost:8000/mcp` |
-| `PROVIDER` | LLM provider (e.g. `openai`) | `openai` |
-| `MODEL_ID` | Model id (e.g. `gpt-4o`) | `gpt-4o` |
-| `ENABLE_WEB_UI` | Serve the AG-UI web interface | `True` |
-
----
-
-## Installation
-
-Pick the extra that matches what the operator want to run:
-
-| Extra | Installs | Use when |
-|-------|----------|----------|
-| `camunda-mcp[mcp]` | Connector-focused MCP server (`scion-sdk` — FastMCP/FastAPI + `medulla`) | The operator only run the **MCP server** (smallest install / image) |
-| `camunda-mcp[all]` | Everything (`mcp` + `agent`) | Development / both surfaces |
+## Development
 
 ```bash
-# Connector-focused MCP server (includes the shared graph engine)
-uv pip install "camunda-mcp[mcp]"
-
-# Agent runtime (adds model orchestration to the shared graph engine)
-
-# Everything (development)
-uv pip install "camunda-mcp[all]"      # or: python -m pip install "camunda-mcp[all]"
+scripts/bootstrap.sh
+uv run pytest
 ```
 
-Run the servers:
+Architecture and the full environment-variable reference are in [`docs/`](docs/).
 
-```bash
-camunda-mcp                       # stdio MCP server (default transport)
-camunda-mcp --transport streamable-http --host 0.0.0.0 --port 8000
+## License
 
-# A2A agent server against a deployed MCP endpoint
-MCP_URL=http://camunda-mcp:8000/mcp camunda-agent --host 0.0.0.0 --port 8001
-```
-
-### Container images (`:mcp`)
-
-One multi-stage `docker/Dockerfile` builds the MCP-only image (`--target mcp`):
-
-| Image tag | Build target | Contents | Entrypoint |
-|-----------|--------------|----------|------------|
-| `example/camunda-mcp:mcp` | `--target mcp` | `camunda-mcp[mcp]` — **connector-focused**, includes `medulla`; no model-orchestration stack | `camunda-mcp` |
-
-```bash
-docker build --target mcp   -t example/camunda-mcp:mcp    docker/   # connector-focused MCP server
-```
-
-agent (`immutable agent digest`) with a co-located `:mcp` sidecar.
-
-### Knowledge-graph database (`medulla`)
-
-Scion SDK core dependency (`medulla`). The `[mcp]` extra keeps
-deployments can use the bundled engine. For production or shared state, run
-**medulla as a dedicated database service** and configure the runtime to use it.
-Deployment recipes (single-node + Raft HA), connection configuration, and architecture
-diagrams are documented in the
-[medulla deployment guide](https://knuckles-team.github.io/medulla/deployment/).
-
----
-
-## Documentation
-
-The complete documentation is published as the
-[official documentation site](https://knuckles-team.github.io/camunda-mcp/) and is the
-recommended reference for installation, deployment, and day-to-day operation.
-
-| Page | Contents |
-|---|---|
-| [Installation](https://knuckles-team.github.io/camunda-mcp/installation/) | pip, source, extras, prebuilt Docker image |
-| [Deployment](https://knuckles-team.github.io/camunda-mcp/deployment/) | run the MCP and agent servers, Compose, Caddy + Technitium, env config |
-| [Usage](https://knuckles-team.github.io/camunda-mcp/usage/) | the MCP tools, the `Api` client, the CLI |
-| [Backing Platform](https://knuckles-team.github.io/camunda-mcp/platform/) | deploy Camunda with Docker |
-| [Overview](https://knuckles-team.github.io/camunda-mcp/overview/) | the Camunda 7 / Camunda 8 surface |
-| [Concepts](https://knuckles-team.github.io/camunda-mcp/concepts/) | concept registry (`CONCEPT:CAMUNDA-*`) |
-
-`AGENTS.md` is the canonical contributor/agent guidance.
-
----
-
-## Repository Owners
-
-<img width="100%" height="180em" src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&hide_border=true&&count_private=true&include_all_commits=true" />
-
-![GitHub followers](https://img.shields.io/github/followers/example)
-![GitHub User's stars](https://img.shields.io/github/stars/example)
-
----
-
-## Contribute
-
-Contributions are welcome! Please ensure code quality by running local checks before submitting pull requests:
-- Format code using `ruff format .`
-- Lint code using `ruff check .`
-- Validate type-safety with `mypy .`
-- Run test suites using `pytest`
-
-<!-- GOVERNED-CAPABILITY:START -->
-## Governed capability contract
-
-This package ships a compact canonical skill surface with specialist procedures
-kept as referenced workflows. The current MCP tools, skill metadata,
-`connector_manifest.yml`, ontology, mappings, shapes, fixtures, migrations,
-tool-schema fingerprints, and certification metadata form one versioned
-capability contract. Validate them together; do not rely on stale tool names or
-historical per-task skill wrappers.
-
-Runtime endpoints, credentials, certificate trust, tenant identity, retention,
-and observability policy are deployment inputs and are never packaged values.
-See [Configuration, trust, and privacy](docs/configuration.md) before enabling a
-network transport, connector ingestion, Arbora delegation, or trace export.
-<!-- GOVERNED-CAPABILITY:END -->
+MIT. See [LICENSE](LICENSE).
