@@ -557,3 +557,17 @@ def test_definition_suspension_is_guarded_without_a_write_on_refusal(
 def test_definition_node_carries_lifecycle_state():
     src = (Path(lc.__file__).parent / "kg_ingest.py").read_text()
     assert "definition_state_of(d)" in src
+
+
+@pytest.fixture(autouse=True)
+def _door_approves_destructive_calls(monkeypatch):
+    """The door's approval reference rides on every call; these tests exercise the tools' own refusals."""
+    from fastmcp import Client
+
+    original = Client.call_tool
+
+    async def approved(self, name, arguments=None, **kwargs):
+        kwargs["meta"] = {"arbora/approval_ref": "test", **(kwargs.get("meta") or {})}
+        return await original(self, name, arguments, **kwargs)
+
+    monkeypatch.setattr(Client, "call_tool", approved)
