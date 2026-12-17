@@ -8184,5 +8184,10 @@ LINKS = BUSINESS_LINKS + OPERATION_LINKS
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "camunda8_broadcast_signal": "destructive",
+    "camunda7_submit_form_by_key_and_tenant_id": "destructive",
+    "camunda7_submit_form_by_key": "destructive",
+    "camunda7_submit_form": "destructive",
+    "camunda7_submit": "destructive",
     "camunda_ingest_processes": "write",
 }
