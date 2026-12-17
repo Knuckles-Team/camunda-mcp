@@ -78,12 +78,18 @@ The engine reads this system's documents through the connector and sends governe
 - **FR-003**: Process and decision definition documents as federated pack sources. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R003`.
 - **FR-004**: The instance and user task machines are described in the ontology (rollup). Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.1`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.2`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.3`.
 - **FR-005**: Pack extends only the core ontology. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R005`.
+- **FR-006**: Business process designer agent: turn procedures and rules into deployed BPMN and DMN. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010`.
+- **FR-007**: Human task worker agent: work the approval and review queue without overdue tasks. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011`.
+- **FR-008**: Process operator agent: keep business process instances moving and incidents recovered. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Declare access contracts for the competency reads of camunda-mcp. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R002`.
 - **SC-005**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R005`.
+- **SC-006**: The prompt `camunda-business-process-designer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010`.
+- **SC-007**: The prompt `camunda-human-task-worker` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011`.
+- **SC-008**: The prompt `camunda-process-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012`.
 
 ## Assumptions
 
@@ -98,3 +104,6 @@ The engine reads this system's documents through the connector and sends governe
 | FR-002 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.1`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.2`, `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R004.3` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-008 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
