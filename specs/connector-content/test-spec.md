@@ -6,6 +6,9 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R005` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-003 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010` | `tests/test_agent_rows.py` | The prompt `camunda-business-process-designer` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `camunda-human-task-worker` has exactly one row and the row names only tools the prompt holds. |
+| T-005 | `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012` | `tests/test_agent_rows.py` | The prompt `camunda-process-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Rows awaiting bound tests
 - `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R002`: planned proof `tests/test_access_contracts.py::test_competency_contracts_certified`. Expected: Each entity has a contract whose operation is the existing tool and whose recording validates against it.. Refusal: A contract naming a column absent from the ontology properties or a missing recording fails certification..
