@@ -64,3 +64,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T058 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R010 Business process designer agent: turn procedures and rules into deployed BPMN and DMN.
 - [ ] T059 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R011 Human task worker agent: work the approval and review queue without overdue tasks.
 - [ ] T060 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R012 Process operator agent: keep business process instances moving and incidents recovered.
+- [ ] T061 [US1] CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R014 The connector declares what it provides to the core.
