@@ -67,7 +67,7 @@ _Auto-generated — do not edit (synced by the `mcp-readme-table` pre-commit hoo
 |----------|------|-------------|
 | `camunda_ingest_processes` | intent | Natively ingest Camunda processes into medulla as typed nodes. |
 
-_1 intent tool(s) · 0 operation(s). Call an operation as `act(action='<operation>', params={...})` (`ask` for reads); `find(action='describe', params={'action': '<operation>'})` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
+_1 intent tool(s) · 0 operation(s). Call an operation as `act(op='<operation>', params={...})` (`ask` for reads); `find(op='<operation>')` returns its arguments. An operation is enabled unless its `<DOMAIN>TOOL` toggle is set false. Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 ### MCP config
