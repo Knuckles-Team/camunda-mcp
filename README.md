@@ -1,4 +1,7 @@
 # Camunda Mcp
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/camunda--mcp-blue)](https://knuckles-team.github.io/camunda-mcp/) [![Canopy](https://img.shields.io/badge/canopy-camunda--mcp-green)](https://knuckles-team.github.io/architecture/#repo=camunda-mcp) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## API | MCP | Agent
 
 ![PyPI - Version](https://img.shields.io/pypi/v/camunda-mcp)
