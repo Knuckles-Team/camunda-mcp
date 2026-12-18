@@ -459,8 +459,17 @@ def test_instance_and_task_machines_refuse_before_any_engine_call(served):
     engine = _Engine({"/v1/process-instances/9": {"key": 9, "state": "COMPLETED"}})
     with pytest.raises(Exception, match="TerminalState"):
         served(
-            engine, "camunda8_cancel_process_instance", {"process_instance_key": "9"}
+            engine,
+            "camunda8_cancel_process_instance",
+            {"process_instance_key": "9", "confirm": True},
         )
+    assert engine.writes == []
+    # destructive without confirmation: refused before any engine call
+    engine = _Engine({"/v1/process-instances/9": {"key": 9, "state": "ACTIVE"}})
+    refused = served(
+        engine, "camunda8_cancel_process_instance", {"process_instance_key": "9"}
+    )
+    assert refused.structured_content["cancelled"] is True
     assert engine.writes == []
 
 
