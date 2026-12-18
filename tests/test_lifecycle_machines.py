@@ -332,14 +332,14 @@ class _Resp:
 
 
 @pytest.fixture
-def served(monkeypatch):
+def served(monkeypatch, approval_verifier):
     monkeypatch.setenv("CAMUNDA7_URL", "http://engine.test/engine-rest")
     monkeypatch.setenv("CAMUNDA8_ZEEBE_REST_URL", "http://zeebe.test")
     monkeypatch.setenv("CAMUNDA8_OPERATE_URL", "http://operate.test")
     monkeypatch.setenv("CAMUNDA8_TASKLIST_URL", "http://tasklist.test")
     monkeypatch.setenv("CAMUNDA_AGENT_ACCOUNT", "arbora-agent")
 
-    def call(engine, tool, args):
+    def call(engine, tool, args, approved=True):
         # One server per call: the tool-context ledger refuses a request id it
         # has already served, and each in-memory client numbers from the start.
         _, mcp = build_server("camunda_mcp", command_args=[])
@@ -351,12 +351,14 @@ def served(monkeypatch):
 
         async def run():
             # A served call runs inside a session, so the tool-context
-            # middleware sees a request; every destructive tool carries an
-            # owner approval reference.
+            # middleware sees a request; a destructive tool carries an owner
+            # approval issued for exactly this call by the SDK's test verifier.
+            meta = None
+            if approved:
+                ref = approval_verifier.issue(tool, args, caller="system")
+                meta = {APPROVAL_META_KEY: ref}
             async with Client(mcp) as client:
-                return await client.call_tool(
-                    tool, args, meta={APPROVAL_META_KEY: "approval:1"}
-                )
+                return await client.call_tool(tool, args, meta=meta)
 
         return asyncio.run(run())
 
@@ -568,15 +570,14 @@ def test_definition_node_carries_lifecycle_state():
     assert "definition_state_of(d)" in src
 
 
-@pytest.fixture(autouse=True)
-def _door_approves_destructive_calls(monkeypatch):
-    """The door's approval reference rides on every call; these tests exercise the tools' own refusals."""
-    from fastmcp import Client
-
-    original = Client.call_tool
-
-    async def approved(self, name, arguments=None, **kwargs):
-        kwargs["meta"] = {"arbora/approval_ref": "test", **(kwargs.get("meta") or {})}
-        return await original(self, name, arguments, **kwargs)
-
-    monkeypatch.setattr(Client, "call_tool", approved)
+@pytest.mark.spec("CONN-CAMUNDA-MCP-R009.3")
+def test_a_destructive_call_without_approval_is_refused_before_any_engine_call(served):
+    engine = _instance_engine("ACTIVE")
+    with pytest.raises(Exception, match="approval_required"):
+        served(
+            engine,
+            "camunda7_delete_process_instance",
+            {"id": "pi", "confirm": True},
+            approved=False,
+        )
+    assert engine.writes == []
