@@ -1,17 +1,23 @@
-# camunda-mcp
+# Camunda
 
-Camunda (7 & 8) process automation **API + MCP Server + A2A Agent** for the
-scion-sdk ecosystem — a typed, deterministic tool surface over the Camunda 7
-Engine REST API and the Camunda 8 Zeebe / Operate / Tasklist REST APIs.
+Connects to Camunda 7 so you can complete user tasks, add comments and attachments, deploy process definitions, and create users.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `camunda-mcp`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/camunda-mcp)](https://pypi.org/project/camunda-mcp/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/camunda-mcp)](https://github.com/Knuckles-Team/camunda-mcp/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/camunda-mcp)
+- Which tasks are still open for my team?
+- Can you deploy the updated loan approval process?
+- Who is missing from the finance group?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Camunda tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install camunda-mcp
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `camunda7_create_task`, `camunda7_complete`, `camunda7_claim`, `camunda7_delegate_task`.
 
 ## Overview
 
