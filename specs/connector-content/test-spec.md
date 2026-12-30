@@ -65,7 +65,7 @@ Governing spec: [spec.md](spec.md).
 - `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R006.44`: `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned; the regenerating change adds the test): every listed operation is served by exactly one typed tool with its contract, link and location, and a second generation pass is byte-identical to the committed surface and the client's `(verb, path)` set covers each.
 
 - `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R007`: `tests/test_link_emission.py::test_definitions_of_one_key_share_the_process_key_node` and `tests/test_link_emission.py::test_an_unusable_definition_key_refuses_its_edge_not_the_run` and `tests/test_link_emission.py::test_the_definitions_source_maps_the_deployment_onto_the_deployed_property` and `tests/test_link_emission.py::test_the_served_resources_declaration_carries_the_edges` — the declared edge is accepted by the contract, versions of one key share one key node, the deployment maps onto `deployed`, and an unusable key is refused for that edge only.
-- `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R008`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical` (planned): the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
+- `CONN-CAMUNDA-MCP-CONNECTOR-CONTENT-R008`: `tests/test_surface_aggregator.py::test_the_served_surface_is_byte_identical`: the served surface reads byte-identical through the declaration module alone and through the aggregator's reachable modules.
 
 
 ## Failure modes
